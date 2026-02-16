@@ -2,7 +2,7 @@ import React from 'react';
 import { ShoppingCart, Sun, Moon } from 'lucide-react';
 import { motion } from 'framer-motion';
 
-// --- ADDED ANIMATION VARIANTS BACK ---
+// --- ANIMATION VARIANTS ---
 const logoContainerVariants = {
   hidden: {},
   visible: {
@@ -31,7 +31,7 @@ const bitesVariants = {
   },
 };
 
-const Navbar = ({ cartCount, onOpenCart, theme, toggleTheme }) => {
+const Navbar = ({ cartCount, onOpenCart, theme, toggleTheme, onOpenAuth }) => {
   return (
     <nav className="sticky top-0 z-50 bg-white/80 dark:bg-gray-900/80 backdrop-blur-md shadow-sm border-b border-gray-100 dark:border-gray-800 transition-colors duration-300">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -40,20 +40,20 @@ const Navbar = ({ cartCount, onOpenCart, theme, toggleTheme }) => {
           {/* --- 1. ANIMATED LOGO --- */}
           <motion.div 
             className="flex items-center cursor-pointer"
-            variants={logoContainerVariants} // Connects the container animation
-            initial="hidden"                 // Starts hidden
-            animate="visible"                // Runs to visible
+            variants={logoContainerVariants}
+            initial="hidden"
+            animate="visible"
             whileHover={{ scale: 1.05 }}
           >
             <motion.span 
               className="text-2xl font-bold bg-gradient-to-r from-orange-500 to-red-600 bg-clip-text text-transparent inline-block"
-              variants={craveVariants} // Connects "Crave" animation
+              variants={craveVariants}
             >
               Crave
             </motion.span>
             <motion.span 
               className="text-2xl font-bold text-gray-800 dark:text-white transition-colors inline-block"
-              variants={bitesVariants} // Connects "Bites" animation
+              variants={bitesVariants}
             >
               Bites
             </motion.span>
@@ -69,7 +69,7 @@ const Navbar = ({ cartCount, onOpenCart, theme, toggleTheme }) => {
           {/* Right Actions */}
           <div className="flex items-center space-x-3 sm:space-x-4">
             
-            {/* Toggle Button */}
+            {/* Toggle Theme Button */}
             <motion.button
               onClick={toggleTheme}
               whileTap={{ scale: 0.9, rotate: 180 }}
@@ -78,11 +78,19 @@ const Navbar = ({ cartCount, onOpenCart, theme, toggleTheme }) => {
               {theme === 'dark' ? <Sun size={20} /> : <Moon size={20} />}
             </motion.button>
 
-            {/* Login & Sign Up */}
-            <button className="hidden sm:block text-sm font-medium text-gray-600 dark:text-gray-300 hover:text-orange-500">
+            {/* Login Button - Connected to Auth Modal */}
+            <button 
+              onClick={() => onOpenAuth('login')}
+              className="hidden sm:block text-sm font-medium text-gray-600 dark:text-gray-300 hover:text-orange-500 transition-colors"
+            >
               Log in
             </button>
-            <button className="bg-orange-600 text-white text-xs sm:text-sm px-4 py-2 rounded-full font-medium shadow-md hover:bg-orange-700 transition-colors">
+            
+            {/* Sign Up Button - Connected to Auth Modal */}
+            <button 
+              onClick={() => onOpenAuth('signup')}
+              className="bg-orange-600 text-white text-xs sm:text-sm px-4 py-2 rounded-full font-medium shadow-md hover:bg-orange-700 transition-colors"
+            >
               Sign Up
             </button>
 
